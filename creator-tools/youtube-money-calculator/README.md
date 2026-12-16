@@ -88,3 +88,7 @@ npm test
   - Mobile (`320px`, `375px`, `390px`): floating bottom `Total estimated revenue` bar visible, live-synced, hides on input focus / soft keyboard resize, scrolls to `#detailed-results` on click, and leaves `.site-footer` completely unobstructed at page bottom.
   - Tablet/Desktop (`768px`, `1280px`, `1920px`): mobile floating bar hidden; desktop layout preserved.
 - **Not Tested**: Real physical iOS/Android hardware devices, Safari/Firefox desktop browsers, and production Google Search Console indexing (not deployed yet per instructions).
+
+## Cloudflare Pages
+
+Keep the tracked robots.txt and sitemap.xml in dist. The build command adds index.html and src without clearing dist. Update the sitemap and canonical URL together if the production domain changes.

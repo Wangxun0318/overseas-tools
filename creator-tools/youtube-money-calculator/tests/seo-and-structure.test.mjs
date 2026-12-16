@@ -26,7 +26,10 @@ test('index.html meets SEO, privacy, and PRD static HTML requirements', async ()
 
   // Zero external scripts or external stylesheets
   assert.doesNotMatch(html, /<script[^>]+src=["']https?:\/\//i);
-  assert.doesNotMatch(html, /<link[^>]+href=["']https?:\/\//i);
+  for (const link of html.match(/<link[^>]*>/gi) ?? []) {
+    if (/rel=["']stylesheet["']/i.test(link)) assert.doesNotMatch(link, /href=["']https?:/i);
+  }
+  assert.ok(html.includes('<link rel="canonical" href="https://creatorcalc-a3j.pages.dev/">'));
 
   // Does not request a YouTube channel URL
   assert.doesNotMatch(html, /type=["']url["']/i);
