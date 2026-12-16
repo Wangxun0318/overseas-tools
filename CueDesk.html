@@ -1,0 +1,45 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>CueDesk — Subtitle tools</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:0 5%;max-width:1250px;background:#f6f6f0;color:#192f30;font:16px/1.55 system-ui}header,section,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding:23px 0;border-bottom:1px solid #ccd4ce;font-size:21px}small,footer{font-size:14px;color:#526966}b i{background:#cefa82;padding:4px 9px;border-radius:9px;margin-right:8px}h1{font-size:clamp(34px,5vw,64px);letter-spacing:-.055em;line-height:1.08;margin:44px 0 12px}p{margin:0 0 28px}main{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}article{min-width:0;background:white;padding:18px;border:1px solid #d6ddd7;border-radius:18px}article+article{background:#e4efe9}button,select{border:1px solid #bdccc5;border-radius:9px;background:white;color:inherit;padding:10px 14px;font:600 14px system-ui;cursor:pointer}button:hover{border-color:#177263}button:disabled{opacity:.45;cursor:default}#save,#openFile{background:#173f39;color:white}textarea{display:block;width:100%;height:280px;background:transparent;border:none;resize:vertical;margin:16px 0;font:15px/1.65 monospace;color:inherit}#out{font:17px/1.65 system-ui}footer{margin-top:24px} @media(max-width:720px){main{grid-template-columns:1fr}textarea{height:175px}}
+</style>
+<header><b><i>≋</i>CueDesk</b><small>● &nbsp; Local processing · No uploads</small></header>
+<h1>Turn subtitles into clean text.</h1><p>Join broken lines, start paragraphs after pauses, or convert between SRT and WebVTT.</p>
+<section><div><button id=openFile>↑ Open subtitles</button> <input hidden type=file id=file accept=".srt,.vtt"><button id=demo>Try example</button></div>
+<label>Output &nbsp;<select id=mode><option value=txt>Transcript (.txt)</option><option value=srt>SubRip (.srt)</option><option value=vtt>WebVTT (.vtt)</option></select></label></section>
+<main><article><section><b>Source</b><button id=clearAll>Clear</button></section><textarea id=src aria-label="Subtitle input" spellcheck=false placeholder="Paste SRT or VTT here…"></textarea><small id=count></small></article>
+<article><section><b>Preview</b><button id=copy>Copy</button></section><textarea readonly id=out aria-label="Output"></textarea><section><small id=statusText role=status></small><button id=save>Download ↓</button></section></article></main>
+<footer><label id=gapLabel>Paragraph break after <select id=gap><option value=1>1 second</option><option selected value=2>2 seconds</option><option value=5>5 seconds</option><option value=Infinity>No breaks</option></select></label>UTF-8 · Basic cues only · Styling and positioning omitted</footer>
+<script>
+function convert(raw,mode,gap){
+const time=t=>t.split(':').reduce((n,x)=>60*n+Number(x.replace(',','.')),0)
+const fmt=t=>(t.length<10?'00:':'')+t.replace(/[,.]/,mode==='vtt'?'.':',')
+let cues=[],bad=0
+for(let block of raw.replace(/\r/g,'').trim().split(/\n[ \t]*\n+/)){
+if(!block||/^(WEBVTT|NOTE|STYLE|REGION)(\s|$)/.test(block)&&!block.includes('-->'))continue
+let lines=block.split('\n'),i=lines.findIndex(s=>s.includes('-->'))
+let m=lines[i]?.trim().match(/^((?:\d{2,}:)?[0-5]\d:[0-5]\d[.,]\d{3})\s+-->\s+((?:\d{2,}:)?[0-5]\d:[0-5]\d[.,]\d{3})(?:\s+.*)?$/)
+let body=lines.slice(i+1).join('\n').replace(/<\/?(?:i|b|u|font|c|v|lang|ruby|rt)(?:[ .][^>]*)?>|<[\d:.]+>/gi,'').trim()
+if(!m||i>1||!body||body.includes('-->')||time(m[2])<=time(m[1])){bad++;continue}
+cues.push([m[1],m[2],body])
+}
+let result=cues.map(([a,b,s],i)=>mode==='txt'?(i?(time(a)-time(cues[i-1][1])>=gap?'\n\n':' '):'')+s.replace(/\s+/g,' '):(mode==='srt'?i+1+'\n':'')+fmt(a)+' --> '+fmt(b)+'\n'+s).join(mode==='txt'?'':'\n\n')
+return {bad,n:cues.length,result:result&&mode==='vtt'?'WEBVTT\n\n'+result:result}
+}
+const $=id=>document.getElementById(id)
+function render(){
+let {bad,n,result}=convert($('src').value,$('mode').value,+$('gap').value)
+$('out').value=result
+$('gapLabel').hidden=$('mode').value!=='txt'
+$('count').textContent=n+' cues'+(bad?' · '+bad+' invalid blocks. Fix before export.':'')
+$('statusText').textContent=result.length+' characters'
+$('save').disabled=$('copy').disabled=!result||!!bad
+}
+$('src').oninput=$('mode').onchange=$('gap').onchange=render
+$('demo').onclick=()=>{$('src').value='1\n00:00:00,000 --> 00:00:02,000\nAt dawn, the harbor\n\n2\n00:00:02,100 --> 00:00:04,000\nwas still asleep.\n\n3\n00:00:07,000 --> 00:00:09,500\nThen the first ferry arrived.';render()}
+$('clearAll').onclick=()=>{$('src').value='';render()}
+$('openFile').onclick=()=>$('file').click()
+$('file').onchange=async e=>{let f=e.target.files[0];if(f){$('src').value=await f.text();e.target.value='';render()}}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('out').value);$('statusText').textContent='Copied'}catch{$('out').select();$('statusText').textContent='Press Ctrl/Cmd + C'}}
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('out').value],{type:'text/plain;charset=utf-8'}));a.download='cuedesk.'+$('mode').value;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+render()
+</script></html>

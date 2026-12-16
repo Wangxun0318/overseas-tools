@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Money Calculator – Shorts &amp; Long Videos</title>
+  <meta
+    name="description"
+    content="Free YouTube money calculator for Shorts and long videos. Estimate this month's earnings using your own RPM and calculate how many views per video you need to reach your monthly revenue goal."
+  >
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="YouTube Money Calculator – Shorts &amp; Long Videos">
+  <meta
+    property="og:description"
+    content="Estimate this month's YouTube revenue from Long videos and Shorts engaged views using your own RPM, then plan how many views per video you need to hit your monthly goal."
+  >
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="YouTube Money Calculator – Shorts &amp; Long Videos">
+  <meta
+    name="twitter:description"
+    content="Free YouTube money calculator for Shorts and long videos. Exact RPM math, monthly goal planner, 100% local in your browser."
+  >
+  <link rel="stylesheet" href="./src/shared/theme.css">
+  <link rel="stylesheet" href="./src/calculators/youtube-money/styles.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "YouTube Money Calculator – Shorts & Long Videos",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free client-side YouTube money calculator for Shorts engaged views and long-form videos with an optional monthly revenue goal planner."
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How many views per video do I need to reach my monthly goal?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Subtract your current-month estimated earnings from your monthly revenue goal to get the remaining gap. Multiply the gap by 1,000 and divide by your chosen format's USD RPM (rounded up) to find total additional views needed, then divide by your remaining planned videos (rounded up) for the minimum average views per video."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why does this calculator ask for RPM instead of CPM?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "According to YouTube's official definition, RPM (Revenue Per Mille) measures your earnings per 1,000 views after YouTube's revenue share and may include non-ad revenue such as YouTube Premium, channel memberships, and Super Chat. CPM reflects advertiser cost before revenue share and cannot replace RPM."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why do YouTube Shorts use engaged views instead of regular views?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "YouTube calculates Shorts RPM using engaged views rather than raw public views. Using engaged views from YouTube Studio gives a more accurate estimate of Shorts earnings."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#calculator">Skip to calculator</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect width="20" height="20" rx="5" fill="#DC2626"></rect>
+            <path d="M8 6.5L13.5 10L8 13.5V6.5Z" fill="#FFFFFF"></path>
+          </svg>
+        </span>
+        <span class="brand-name">Creator Tools</span>
+      </div>
+      <div class="header-pill" aria-label="Privacy guarantee">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>100% Local · No Sign-in · Data Never Saved</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content" id="calculator">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <h1 id="page-title">YouTube Money Calculator – Shorts &amp; Long Videos</h1>
+        <p class="hero-subtitle">
+          Estimate this month's earnings using your own YouTube Studio RPM, then calculate how many views per video you need to hit your monthly goal.
+        </p>
+      </div>
+      <div class="hero-actions" role="group" aria-label="Calculator quick actions">
+        <button type="button" id="try-example-btn" class="btn btn-secondary">Try example</button>
+        <button type="button" id="reset-btn" class="btn btn-ghost">Reset</button>
+      </div>
+    </section>
+
+    <div id="example-banner" class="example-banner" role="status" aria-live="polite" hidden>
+      <strong>Fictional example loaded</strong> — These numbers are for demonstration only and are not an industry average. Edit any field to model your own channel.
+    </div>
+
+    <!-- Step 1: Above-the-fold Current Month Calculator -->
+    <section class="card calc-card" aria-labelledby="current-month-heading">
+      <div class="card-header">
+        <div>
+          <h2 id="current-month-heading" class="card-title">1. This Month's Estimated Earnings</h2>
+          <p class="card-description">
+            Enter your current-month views and your own USD RPM from YouTube Studio. Enable one or both formats.
+          </p>
+        </div>
+      </div>
+
+      <p id="rows-error" class="field-error banner-error" role="alert" hidden></p>
+
+      <div class="format-rows">
+        <!-- Long Videos Row -->
+        <div id="row-long" class="format-row">
+          <div class="format-row-head">
+            <label class="toggle-label" for="long-enabled">
+              <input type="checkbox" id="long-enabled" class="toggle-input" checked>
+              <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+              <span class="format-name">Long videos</span>
+            </label>
+            <div class="row-estimate-wrap">
+              <span class="row-estimate-caption">Est. revenue</span>
+              <output id="long-row-estimate" class="row-estimate is-muted" aria-live="polite">—</output>
+            </div>
+          </div>
+
+          <div class="format-fields">
+            <div class="field">
+              <label class="field-label" for="long-views">
+                Views this month
+                <span class="excluded-tag">Excluded from this month</span>
+              </label>
+              <input
+                type="text"
+                id="long-views"
+                class="input"
+                inputmode="numeric"
+                autocomplete="off"
+                placeholder="e.g. 10,000"
+                aria-describedby="long-views-error"
+                aria-invalid="false"
+              >
+              <p id="long-views-error" class="field-error" role="alert" hidden></p>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="long-rpm">
+                Long video RPM (USD)
+              </label>
+              <div class="input-prefix-wrap">
+                <span class="input-prefix" aria-hidden="true">$</span>
+                <input
+                  type="text"
+                  id="long-rpm"
+                  class="input has-prefix"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  placeholder="Enter your RPM"
+                  aria-describedby="long-rpm-error"
+                  aria-invalid="false"
+                >
+              </div>
+              <p id="long-rpm-error" class="field-error" role="alert" hidden></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shorts Row -->
+        <div id="row-shorts" class="format-row">
+          <div class="format-row-head">
+            <label class="toggle-label" for="shorts-enabled">
+              <input type="checkbox" id="shorts-enabled" class="toggle-input" checked>
+              <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+              <span class="format-name">Shorts</span>
+            </label>
+            <div class="row-estimate-wrap">
+              <span class="row-estimate-caption">Est. revenue</span>
+              <output id="shorts-row-estimate" class="row-estimate is-muted" aria-live="polite">—</output>
+            </div>
+          </div>
+
+          <div class="format-fields">
+            <div class="field">
+              <label class="field-label" for="shorts-views">
+                Engaged views this month
+                <span class="excluded-tag">Excluded from this month</span>
+              </label>
+              <input
+                type="text"
+                id="shorts-views"
+                class="input"
+                inputmode="numeric"
+                autocomplete="off"
+                placeholder="e.g. 100,000"
+                aria-describedby="shorts-views-error"
+                aria-invalid="false"
+              >
+              <p id="shorts-views-error" class="field-error" role="alert" hidden></p>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="shorts-rpm">
+                Shorts RPM (USD)
+              </label>
+              <div class="input-prefix-wrap">
+                <span class="input-prefix" aria-hidden="true">$</span>
+                <input
+                  type="text"
+                  id="shorts-rpm"
+                  class="input has-prefix"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  placeholder="Enter your RPM"
+                  aria-describedby="shorts-rpm-error"
+                  aria-invalid="false"
+                >
+              </div>
+              <p id="shorts-rpm-error" class="field-error" role="alert" hidden></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Current Month Live Summary -->
+      <div id="detailed-results" class="summary-strip" aria-label="Current month estimated earnings summary">
+        <div class="summary-metric">
+          <span class="metric-label">Long videos</span>
+          <output id="summary-long" class="metric-value is-muted" aria-live="polite">—</output>
+        </div>
+        <div class="summary-metric">
+          <span class="metric-label">Shorts</span>
+          <output id="summary-shorts" class="metric-value is-muted" aria-live="polite">—</output>
+        </div>
+        <div class="summary-metric is-primary">
+          <span class="metric-label">Total estimated revenue</span>
+          <output id="summary-total" class="metric-value metric-total is-muted" aria-live="polite">—</output>
+        </div>
+      </div>
+
+      <p class="card-footnote">
+        All amounts are scenario estimates only. RPM is already post-revenue-share per 1,000 views; actual earnings vary with audience geography, season, and monetization features.
+      </p>
+    </section>
+
+    <!-- Step 2: Optional Monthly Goal Planner -->
+    <section class="card goal-card" aria-labelledby="goal-planner-heading">
+      <div class="card-header">
+        <div>
+          <div class="title-with-badge">
+            <h2 id="goal-planner-heading" class="card-title">2. Monthly Goal Planner</h2>
+            <span class="badge-optional">Optional</span>
+          </div>
+          <p class="card-description">
+            How many views per video do I need to reach my monthly goal? Enter a target and your remaining uploads to find out.
+          </p>
+        </div>
+      </div>
+
+      <div class="goal-inputs-grid">
+        <div class="field">
+          <label class="field-label" for="monthly-goal">Monthly revenue goal (USD)</label>
+          <div class="input-prefix-wrap">
+            <span class="input-prefix" aria-hidden="true">$</span>
+            <input
+              type="text"
+              id="monthly-goal"
+              class="input has-prefix"
+              inputmode="decimal"
+              autocomplete="off"
+              placeholder="e.g. 100"
+              aria-describedby="monthly-goal-error"
+              aria-invalid="false"
+            >
+          </div>
+          <p id="monthly-goal-error" class="field-error" role="alert" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="remaining-videos">Remaining planned videos</label>
+          <input
+            type="text"
+            id="remaining-videos"
+            class="input"
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="e.g. 3"
+            aria-describedby="remaining-videos-error"
+            aria-invalid="false"
+          >
+          <p id="remaining-videos-error" class="field-error" role="alert" hidden></p>
+        </div>
+
+        <fieldset class="field future-type-fieldset">
+          <legend class="field-label">Future video format</legend>
+          <div class="segmented-control" role="radiogroup" aria-label="Future video format">
+            <label class="segment-option">
+              <input type="radio" name="future-type" value="long" checked>
+              <span>Long videos</span>
+            </label>
+            <label class="segment-option">
+              <input type="radio" name="future-type" value="shorts">
+              <span>Shorts</span>
+            </label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div id="goal-results" class="goal-results" aria-live="polite" hidden>
+        <div class="goal-status-row">
+          <div id="goal-status-banner" class="status-banner" role="status" hidden></div>
+          <button type="button" id="goal-focus-rpm-btn" class="btn btn-inline" hidden>Enter RPM</button>
+        </div>
+
+        <div class="goal-metrics-grid">
+          <div class="goal-metric-box">
+            <span class="metric-label">Remaining revenue gap</span>
+            <output id="goal-gap" class="metric-value is-muted">—</output>
+          </div>
+          <div class="goal-metric-box">
+            <span id="goal-views-needed-label" class="metric-label">Additional views needed</span>
+            <output id="goal-views-needed" class="metric-value is-muted">—</output>
+          </div>
+          <div class="goal-metric-box is-highlight">
+            <span id="goal-views-per-video-label" class="metric-label">Minimum average views per video</span>
+            <output id="goal-views-per-video" class="metric-value is-muted">—</output>
+          </div>
+        </div>
+
+        <p id="goal-scenario-note" class="scenario-note"></p>
+
+        <div class="assumptions-box">
+          <strong>Planning assumptions:</strong>
+          <ul>
+            <li>Assumes <strong>$0 additional revenue from existing videos</strong> for the rest of this month, and that <strong>all new views occur within this month</strong>.</li>
+            <li>Switching between <strong>Long videos</strong> and <strong>Shorts</strong> compares two independent scenarios where 100% of the remaining gap is covered by that format alone — <strong>do not add the two view totals together</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Below-the-fold SEO & Educational Documentation -->
+    <section class="info-section" aria-labelledby="worked-example-heading">
+      <div class="info-grid">
+        <article class="info-card">
+          <h2 id="worked-example-heading">Worked Example (Fictional Scenario)</h2>
+          <p class="info-lead">
+            The numbers below are a <strong>fictional example</strong> used to illustrate the math — they are <strong>not an industry average</strong>.
+          </p>
+          <ul class="detail-list">
+            <li><strong>Long videos this month:</strong> 10,000 views at $4.00 RPM = <strong>$40.00</strong></li>
+            <li><strong>Shorts this month:</strong> 100,000 engaged views at $0.05 RPM = <strong>$5.00</strong></li>
+            <li><strong>Combined current-month estimate:</strong> $40.00 + $5.00 = <strong>$45.00</strong></li>
+            <li><strong>Monthly revenue goal:</strong> $100.00 → <strong>$55.00 remaining gap</strong> across 3 remaining uploads</li>
+          </ul>
+          <div class="comparison-table-wrap">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th scope="col">If all 3 remaining uploads are…</th>
+                  <th scope="col">Total additional views</th>
+                  <th scope="col">Min. avg. per video</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Long videos ($4.00 RPM)</td>
+                  <td>13,750 views</td>
+                  <td>4,584 views</td>
+                </tr>
+                <tr>
+                  <td>Shorts ($0.05 RPM)</td>
+                  <td>1,100,000 engaged views</td>
+                  <td>366,667 engaged views</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="info-caption">
+            Each row is an independent 100% single-format scenario. Do not add Long video and Shorts view targets together.
+          </p>
+        </article>
+
+        <article class="info-card">
+          <h2>Formulas Used</h2>
+          <p class="info-lead">
+            All calculations use exact decimal arithmetic (no floating-point rounding drift) and sum raw row values before rounding totals to two decimal places.
+          </p>
+          <dl class="formula-list">
+            <dt>Estimated format revenue (USD)</dt>
+            <dd><code>Row Revenue = Views × RPM ÷ 1,000</code></dd>
+
+            <dt>Total current-month revenue (USD)</dt>
+            <dd><code>Total = Raw Long Revenue + Raw Shorts Revenue</code> (displayed to 2 decimals)</dd>
+
+            <dt>Remaining revenue gap (USD)</dt>
+            <dd><code>Gap = max(0, Monthly Goal − Total)</code></dd>
+
+            <dt>Additional views needed (single format)</dt>
+            <dd><code>Views Needed = ceil(Gap × 1,000 ÷ Future Format RPM)</code></dd>
+
+            <dt>Minimum average views per remaining video</dt>
+            <dd><code>Views per Video = ceil(Views Needed ÷ Remaining Videos)</code></dd>
+          </dl>
+        </article>
+      </div>
+
+      <article class="info-card rpm-card" aria-labelledby="rpm-definition-heading">
+        <h2 id="rpm-definition-heading">What Is YouTube RPM?</h2>
+        <p>
+          Per <a href="https://support.google.com/youtube/answer/9314357?hl=en" target="_blank" rel="noopener noreferrer">YouTube's official RPM documentation</a>,
+          <strong>RPM (Revenue Per Mille)</strong> represents how much money you earned per 1,000 views <strong>after YouTube's revenue share</strong>.
+          RPM can include multiple revenue sources beyond ads — such as YouTube Premium, channel memberships, Super Chat, and Super Stickers.
+        </p>
+        <ul class="detail-list">
+          <li><strong>Shorts use engaged views:</strong> Shorts RPM is based on engaged views in YouTube Studio, not raw public view counts.</li>
+          <li><strong>Do not substitute CPM:</strong> Playback-based CPM measures what advertisers pay before YouTube's share and cannot be used in place of RPM.</li>
+          <li><strong>No double revenue-share deduction:</strong> Because RPM already reflects your post-split earnings, this calculator does not subtract YouTube's share a second time.</li>
+          <li><strong>Estimates only:</strong> Your actual payout changes with viewer location, niche, seasonality, and monetization eligibility.</li>
+        </ul>
+      </article>
+
+      <article class="info-card faq-card" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>How many views per video do I need to reach my monthly goal?</h3>
+            <p>
+              Enter your current-month views and RPM above, then enter your monthly USD goal and how many videos you plan to publish before the month ends. The planner calculates the remaining revenue gap, multiplies it by 1,000 and divides by your chosen format's RPM (rounded up) for total additional views needed, then divides by your remaining upload count (rounded up) to give the minimum average views needed per video.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>Can I plan future Shorts if I only published Long videos so far this month?</h3>
+            <p>
+              Yes. Toggle Shorts off in Section 1 so it is excluded from this month's earnings, select <strong>Shorts</strong> as your future format in Section 2, and enter your expected Shorts RPM. You do not need to enable Shorts in this month's earnings.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>Does this tool connect to my YouTube channel or save my revenue data?</h3>
+            <p>
+              No. Everything runs locally in your browser with zero external scripts, no channel link required, no login, and no storage of your numbers.
+            </p>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Creator Tools · YouTube Money Calculator – Shorts &amp; Long Videos</p>
+      <p>100% client-side calculation. Not affiliated with YouTube or Google LLC.</p>
+    </div>
+  </footer>
+
+  <!-- Mobile-only Floating Revenue Summary Bar -->
+  <div id="mobile-sticky-summary" class="mobile-sticky-summary" aria-label="Mobile quick earnings summary">
+    <button type="button" id="mobile-sticky-summary-btn" class="mobile-sticky-btn">
+      <span class="mobile-sticky-copy">
+        <span class="mobile-sticky-label">Total estimated revenue</span>
+        <output id="mobile-summary-total" class="mobile-sticky-value is-muted" aria-live="polite">—</output>
+      </span>
+      <span class="mobile-sticky-cta" aria-hidden="true">View details ↑</span>
+    </button>
+  </div>
+
+  <script type="module" src="./src/main.mjs"></script>
+</body>
+</html>
