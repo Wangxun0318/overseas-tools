@@ -24,7 +24,9 @@ test('index.html meets SEO, privacy, and PRD static HTML requirements', async ()
   assert.match(html, />Try example<\/button>/);
   assert.match(html, />Reset<\/button>/);
 
-  // Zero external scripts or external stylesheets
+  // Pages injects the beacon at deployment only.
+  assert.match(html, /Cloudflare Web Analytics/);
+  assert.doesNotMatch(html, /zero external scripts|Data Never Saved/i);
   assert.doesNotMatch(html, /<script[^>]+src=["']https?:\/\//i);
   for (const link of html.match(/<link[^>]*>/gi) ?? []) {
     if (/rel=["']stylesheet["']/i.test(link)) assert.doesNotMatch(link, /href=["']https?:/i);

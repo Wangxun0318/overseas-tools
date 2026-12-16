@@ -15,7 +15,7 @@ A fast, zero-dependency, 100% client-side **YouTube Money Calculator** for Engli
   - Future format selection is independent of current-month toggles (if the selected format's RPM is missing, the UI prompts for it without requiring enabling that format in current-month earnings).
   - Explicitly states assumptions ($0 additional revenue from existing videos; all new views occur within the current month).
 - **Privacy, Performance & SEO**:
-  - 100% local in the browser: no login, no external scripts, no external stylesheets, and user revenue data is never saved or sent anywhere.
+  - Calculations run locally without login or input storage. Cloudflare Pages injects Web Analytics at deployment for page views and performance. Do not add a second beacon to the source HTML.
   - Semantic HTML5 with readable formulas, worked fictional example, official YouTube RPM definition link, FAQ answering *"How many views per video do I need to reach my monthly goal?"*, Open Graph metadata, and JSON-LD (`WebApplication` + `FAQPage`).
   - Responsive desktop and mobile (`375px` with zero horizontal overflow) and keyboard-accessible controls.
 
