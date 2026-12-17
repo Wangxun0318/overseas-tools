@@ -24,7 +24,7 @@ export const YOUTUBE_CALCULATOR_CONFIG = Object.freeze({
     longEnabled: true,
     longViews: '',
     longRpm: '',
-    shortsEnabled: true,
+    shortsEnabled: false,
     shortsViews: '',
     shortsRpm: '',
     monthlyGoal: '',

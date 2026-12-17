@@ -5,8 +5,8 @@ A fast, zero-dependency, 100% client-side **YouTube Money Calculator** for Engli
 ## Features
 
 - **Current-Month Earnings Calculator (Above the Fold)**:
-  - Independent rows for **Long videos** (`views` + USD `RPM`) and **Shorts** (`engaged views` + USD `RPM`).
-  - Enable one or both formats; disabled formats are excluded from current-month totals.
+  - Independent rows for **Long videos** (`views` + USD `RPM`, enabled by default) and **Shorts** (`engaged views` + USD `RPM`, disabled by default so single-format Long-video calculations work immediately).
+  - `Try example` enables both formats; `Reset` restores the default state (Long videos ON, Shorts OFF).
   - Default RPM inputs start blank (no assumed averages, no channel URL required).
   - Exact fixed-point `BigInt` arithmetic sums raw row revenues before rounding totals to 2 decimal places.
 - **Optional Monthly Goal Planner**:
@@ -78,17 +78,16 @@ cd /Users/admin/MyCodex/overseas-tools/creator-tools/youtube-money-calculator
 npm test
 ```
 
-## Verification Summary (2026-12-16)
+## Verification Summary (2026-12-16 — V1.1)
 
-- **Automated Unit, Boundary & Regression Tests (`npm test`)**: **22/22 passed** (Node.js `v26.13.1`, `node --test`).
-  - Covers all 18 baseline PRD & boundary tests (Acceptance Example 1, Supplementary Acceptance, raw-value summation before 2-decimal rounding, empty goal, zero RPM without `Infinity`/`NaN`, goal reached with `$0` future RPM, independent future format RPM, validation & stale-result clearing, 6-decimal precision).
-  - Covers Round 1 regression tests: sub-cent positive gap displaying `Less than $0.01` while preserving exact view ceiling math (BUG-001), visible FAQ formula including multiplying by `1,000` (BUG-002), and mobile floating revenue summary bar markup (OPT-001).
-- **Browser Verification (Built-in Chromium Webview)**: **All checks passed**, `0` console errors, `0` failed network requests.
-  - Responsive widths verified with zero horizontal overflow: `320px`, `375px`, `390px`, `768px`, `1280px`, `1920px`.
-  - Mobile (`320px`, `375px`, `390px`): floating bottom `Total estimated revenue` bar visible, live-synced, hides on input focus / soft keyboard resize, scrolls to `#detailed-results` on click, and leaves `.site-footer` completely unobstructed at page bottom.
-  - Tablet/Desktop (`768px`, `1280px`, `1920px`): mobile floating bar hidden; desktop layout preserved.
-- **Not Tested**: Real physical iOS/Android hardware devices, Safari/Firefox desktop browsers, and production Google Search Console indexing (not deployed yet per instructions).
+- **Automated Unit, Boundary, SEO & Server Tests (`npm test`)**: **27/27 passed** (Node.js `v26.13.1`, `node --test`).
+  - Preserves all 22 previous baseline & Round 1 regression tests.
+  - Adds V1.1 tests covering: default state (Long ON / Shorts OFF) and immediate `$40.00` total for Long-only `10,000 @ $4`, 1-to-1 consistency between all 5 visible FAQ items and JSON-LD `FAQPage`, standalone pages (`/about/`, `/privacy/`, `/contact/`, `404.html`) SEO & honest content, `dist/sitemap.xml` with `lastmod`, binary icon/OG asset integrity (`favicon.ico`, `favicon.svg`, `apple-touch-icon.png` `180×180`, `og-image.png` `1200×630`), and local preview server HTTP `200`/`404` handling without soft-404 redirects.
+- **Not Tested**: Real physical iOS/Android hardware devices, Safari/Firefox desktop browsers, and live Cloudflare Pages deployment (kept local per instructions).
 
 ## Cloudflare Pages
 
-Keep the tracked robots.txt and sitemap.xml in dist. The build command adds index.html and src without clearing dist. Update the sitemap and canonical URL together if the production domain changes.
+Keep the tracked static files in `dist/` (`robots.txt`, `sitemap.xml`, `404.html`, `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `og-image.png`, `about/index.html`, `privacy/index.html`, `contact/index.html`).
+- **Compatible with existing build command**: The existing Cloudflare build command that copies `index.html` and `src/` into `dist/` without clearing `dist/` continues to work automatically.
+- **Optional single build command**: You can also run `npm run build` (`scripts/build.mjs`) to copy everything into `dist/` while preserving `robots.txt` and `sitemap.xml`, or `npm run sync:dist` to sync only the non-`index.html`/non-`src/` static files into `dist/`.
+- **Contact email** — Edit the email link and visible address in `contact/index.html`, then run `npm run sync:dist`.

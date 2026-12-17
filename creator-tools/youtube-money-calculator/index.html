@@ -10,21 +10,30 @@
   >
   <meta name="google-site-verification" content="1-YEs2G_6lY5m6pqp5QgT2oGRB7sE2hGSmK7MBbLRug" />
   <link rel="canonical" href="https://creatorcalc-a3j.pages.dev/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://creatorcalc-a3j.pages.dev/">
   <meta property="og:title" content="YouTube Money Calculator – Shorts &amp; Long Videos">
   <meta
     property="og:description"
     content="Estimate this month's YouTube revenue from Long videos and Shorts engaged views using your own RPM, then plan how many views per video you need to hit your monthly goal."
   >
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://creatorcalc-a3j.pages.dev/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CreatorCalc YouTube Money Calculator for Shorts and Long Videos">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="YouTube Money Calculator – Shorts &amp; Long Videos">
   <meta
     name="twitter:description"
     content="Free YouTube money calculator for Shorts and long videos. Estimate revenue and plan your monthly goal with calculations in your browser."
   >
-  <link rel="stylesheet" href="./src/shared/theme.css">
-  <link rel="stylesheet" href="./src/calculators/youtube-money/styles.css">
+  <meta name="twitter:image" content="https://creatorcalc-a3j.pages.dev/og-image.png">
+  <link rel="stylesheet" href="/src/shared/theme.css">
+  <link rel="stylesheet" href="/src/calculators/youtube-money/styles.css">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -50,7 +59,7 @@
               "name": "How many views per video do I need to reach my monthly goal?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Subtract your current-month estimated earnings from your monthly revenue goal to get the remaining gap. Multiply the gap by 1,000 and divide by your chosen format's USD RPM (rounded up) to find total additional views needed, then divide by your remaining planned videos (rounded up) for the minimum average views per video."
+                "text": "Enter your current-month views and RPM above, then enter your monthly USD goal and how many videos you plan to publish before the month ends. The planner calculates the remaining revenue gap, multiplies it by 1,000 and divides by your chosen format's RPM (rounded up) for total additional views needed, then divides by your remaining upload count (rounded up) to give the minimum average views needed per video."
               }
             },
             {
@@ -68,6 +77,22 @@
                 "@type": "Answer",
                 "text": "YouTube calculates Shorts RPM using engaged views rather than raw public views. Using engaged views from YouTube Studio gives a more accurate estimate of Shorts earnings."
               }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I plan future Shorts if I only published Long videos so far this month?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Leave Shorts toggled off in Section 1 so it is excluded from this month's earnings, select Shorts as your future format in Section 2, and enter your expected Shorts RPM. You do not need to enable Shorts in this month's earnings."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does this tool connect to my YouTube channel or save my revenue data?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. The calculator runs in your browser without connecting to YouTube. It does not save or upload your views, RPM, or revenue goals. This site uses Cloudflare Web Analytics to measure page views and site performance."
+              }
             }
           ]
         }
@@ -80,15 +105,12 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <div class="brand">
+      <a href="/" class="brand">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-            <rect width="20" height="20" rx="5" fill="#DC2626"></rect>
-            <path d="M8 6.5L13.5 10L8 13.5V6.5Z" fill="#FFFFFF"></path>
-          </svg>
+          <img src="/favicon.svg" alt="" width="24" height="24" class="brand-icon">
         </span>
-        <span class="brand-name">Creator Tools</span>
-      </div>
+        <span class="brand-name">CreatorCalc</span>
+      </a>
       <div class="header-pill" aria-label="Calculator privacy">
         <span class="status-dot" aria-hidden="true"></span>
         <span>No sign-in · Inputs stay in your browser</span>
@@ -184,10 +206,10 @@
         </div>
 
         <!-- Shorts Row -->
-        <div id="row-shorts" class="format-row">
+        <div id="row-shorts" class="format-row is-disabled">
           <div class="format-row-head">
             <label class="toggle-label" for="shorts-enabled">
-              <input type="checkbox" id="shorts-enabled" class="toggle-input" checked>
+              <input type="checkbox" id="shorts-enabled" class="toggle-input">
               <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
               <span class="format-name">Shorts</span>
             </label>
@@ -447,9 +469,21 @@
             </p>
           </div>
           <div class="faq-item">
+            <h3>Why does this calculator ask for RPM instead of CPM?</h3>
+            <p>
+              According to YouTube's official definition, RPM (Revenue Per Mille) measures your earnings per 1,000 views after YouTube's revenue share and may include non-ad revenue such as YouTube Premium, channel memberships, and Super Chat. CPM reflects advertiser cost before revenue share and cannot replace RPM.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>Why do YouTube Shorts use engaged views instead of regular views?</h3>
+            <p>
+              YouTube calculates Shorts RPM using engaged views rather than raw public views. Using engaged views from YouTube Studio gives a more accurate estimate of Shorts earnings.
+            </p>
+          </div>
+          <div class="faq-item">
             <h3>Can I plan future Shorts if I only published Long videos so far this month?</h3>
             <p>
-              Yes. Toggle Shorts off in Section 1 so it is excluded from this month's earnings, select <strong>Shorts</strong> as your future format in Section 2, and enter your expected Shorts RPM. You do not need to enable Shorts in this month's earnings.
+              Yes. Leave Shorts toggled off in Section 1 so it is excluded from this month's earnings, select <strong>Shorts</strong> as your future format in Section 2, and enter your expected Shorts RPM. You do not need to enable Shorts in this month's earnings.
             </p>
           </div>
           <div class="faq-item">
@@ -468,8 +502,16 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>Creator Tools · YouTube Money Calculator – Shorts &amp; Long Videos</p>
-      <p>100% client-side calculation. Not affiliated with YouTube or Google LLC.</p>
+      <div class="footer-top">
+        <p>CreatorCalc · YouTube Money Calculator – Shorts &amp; Long Videos</p>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="/" aria-current="page">Calculator</a>
+          <a href="/about/">About</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/contact/">Contact</a>
+        </nav>
+      </div>
+      <p>Browser-based estimates only. Not affiliated with YouTube or Google LLC.</p>
     </div>
   </footer>
 
@@ -484,6 +526,6 @@
     </button>
   </div>
 
-  <script type="module" src="./src/main.mjs"></script>
+  <script type="module" src="/src/main.mjs"></script>
 </body>
 </html>

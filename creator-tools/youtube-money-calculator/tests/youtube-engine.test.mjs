@@ -311,3 +311,29 @@ test('BUG-001 regression: sub-cent positive gap formats as "Less than $0.01" whi
   assert.equal(shortsRes.goal.viewsNeeded, 20n);
   assert.equal(shortsRes.goal.viewsPerVideo, 7n); // ceil(20 / 3) = 7
 });
+
+test('V1.1 default state: Long videos ON, Shorts OFF; entering only Long 10,000 @ $4 shows $40.00 immediately', () => {
+  const defaults = YOUTUBE_CALCULATOR_CONFIG.emptyState;
+  assert.equal(defaults.longEnabled, true);
+  assert.equal(defaults.shortsEnabled, false);
+
+  // Entering only Long views + RPM with default state produces $40.00 immediately
+  const res = calculateYouTubeScenario({
+    ...defaults,
+    longViews: '10000',
+    longRpm: '4',
+  });
+
+  assert.equal(res.currentMonth.valid, true);
+  assert.equal(res.currentMonth.longEnabled, true);
+  assert.equal(res.currentMonth.shortsEnabled, false);
+  assert.equal(formatUsd(res.currentMonth.longRevenueScaled), '$40.00');
+  assert.equal(res.currentMonth.shortsRevenueScaled, null);
+  assert.equal(formatUsd(res.currentMonth.totalRevenueScaled), '$40.00');
+  assert.equal(res.errors.shortsViews, null);
+  assert.equal(res.errors.shortsRpm, null);
+
+  // Try example still enables both Long videos and Shorts
+  assert.equal(YOUTUBE_CALCULATOR_CONFIG.fictionalExample.longEnabled, true);
+  assert.equal(YOUTUBE_CALCULATOR_CONFIG.fictionalExample.shortsEnabled, true);
+});

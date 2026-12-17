@@ -144,12 +144,25 @@ input:focus-visible {
   font-size: 15px;
   letter-spacing: -0.01em;
   color: var(--text-primary);
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: var(--text-primary);
 }
 
 .brand-mark {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
 }
 
 .header-pill {
@@ -369,13 +382,116 @@ input:focus-visible {
 
 .footer-inner {
   display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-top {
+  display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
+  gap: 10px 20px;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 8px 16px;
+}
+
+.footer-nav a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.footer-nav a:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+}
+
+.footer-nav a[aria-current="page"] {
+  color: var(--text-primary);
+  font-weight: 600;
 }
 
 .footer-inner p {
   margin: 0;
+}
+
+/* Standalone content & error pages */
+.page-article {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.page-article h1 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.page-article h2 {
+  margin: 8px 0 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.page-article p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.page-article ul {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--text-secondary);
+}
+
+.page-article li + li {
+  margin-top: 6px;
+}
+
+.page-lead {
+  font-size: 15.5px;
+  color: var(--text-secondary);
+}
+
+.page-actions {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.notice-box {
+  padding: 14px 16px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.error-code {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent-hover);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-pill);
 }
 
 @media (min-width: 640px) {
